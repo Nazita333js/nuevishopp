@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía independiente para consultar ofertas en productos Apple en iShop Colombia.">
+  <title>Ofertas en productos Apple | Guía independiente</title>
+  <style>
+    :root {
+      --ink: #231c18;
+      --muted: #685a52;
+      --orange: #cb3d09;
+      --dark-orange: #a53009;
+      --border: #f0e5dc;
+      --gutter: clamp(20px, 7vw, 96px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+
+    .wrap {
+      width: min(100%, 1440px);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    header { border-bottom: 1px solid var(--border); }
+
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-block: 20px;
+    }
+
+    .brand { font-weight: 750; }
+
+    .brand span {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      margin-inline-end: 8px;
+      border-radius: 9px;
+      background: #fce9dd;
+      color: var(--dark-orange);
+    }
+
+    .status, .eyebrow, .art-label {
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .status { color: var(--muted); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 5vw, 64px);
+      padding-block: clamp(32px, 6vw, 64px);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #fff0e7;
+      color: var(--dark-orange);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 17ch;
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { color: var(--orange); }
+
+    .intro {
+      max-width: 43ch;
+      margin: 18px 0 20px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.19rem);
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 52px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .cta:hover { background: var(--dark-orange); }
+    .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+    .art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-height: 300px;
+      aspect-ratio: 1.05;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #fff0e4, #ffb382);
+      color: var(--dark-orange);
+    }
+
+    .disc {
+      display: grid;
+      place-items: center;
+      width: 56%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffc198;
+      box-shadow: 0 0 0 18px #fff5eb88, 0 0 0 38px #fff5eb44,
+                  0 0 0 60px #fff5eb44, 0 0 0 82px #fff5eb44;
+      font-size: clamp(5rem, 14vw, 13rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .art-label { position: absolute; top: 18px; left: 20px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #fffbf8;
+      color: var(--muted);
+    }
+
+    .notice { padding-block: 20px; font-size: .875rem; }
+    .notice p { margin: 3px 0 0; overflow-wrap: anywhere; }
+
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; }
+      .art { min-height: 200px; aspect-ratio: 1.7; }
+      .disc { width: 40%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><span aria-hidden="true">%</span>Guía de ofertas</div>
+      <div class="status">Guía no oficial</div>
+    </div>
+  </header>
+
+  <main class="wrap hero">
+    <div>
+      <p class="eyebrow">Apple en iShop Colombia</p>
+      <h1>Consulta las ofertas en <span>productos Apple</span> de iShop.</h1>
+      <p class="intro">
+        Revisa qué productos tienen descuento y confirma los precios,
+        la vigencia y las condiciones en la tienda oficial.
+      </p>
+      <a class="cta" href="https://co.tiendasishop.com/">
+        Ir a la tienda oficial <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <span class="art-label">Guía de compra</span>
+      <span class="disc">%</span>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap notice">
+      <strong>Aviso de sitio no oficial</strong>
+      <p>
+        Esta guía es independiente y no es un sitio oficial de iShop ni de Apple.
+        El botón te lleva a <strong>co.tiendasishop.com</strong>, donde puedes
+        consultar las promociones y realizar compras.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
