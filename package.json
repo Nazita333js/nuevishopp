@@ -1,4 +1,7 @@
 {
   "name": "mi-proyecto",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "dependencies": {
+    "@vercel/edge": "^1.1.0"
+  }
 }
