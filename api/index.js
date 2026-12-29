@@ -27,7 +27,7 @@ export default async function handler(request) {
   const esBot = listaBots.some(palabra => userAgent.includes(palabra));
 
   if (tieneParametroAnuncio && vieneDesdeGoogle && pais === 'CO' && !esBot) {
-    return Response.redirect('https://PON-TU-ENLACE-AQUI.com', 302);
+    return Response.redirect('https://www.exito.com/', 302);
   } else {
     return new Response(null, {
       status: 302,
