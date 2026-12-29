@@ -8,11 +8,11 @@ export default async function middleware(request) {
   const userAgent = headers.get('user-agent')?.toLowerCase() || '';
   const pais = headers.get('x-vercel-ip-country') || '';
 
-  // 📢 VIENE DE GOOGLE ADS
+  // 📢 Detectar si viene de Google Ads
   const vieneDeAds = nextUrl.searchParams.has('gclid') || 
                      nextUrl.searchParams.get('utm_source') === 'google';
 
-  // 🤖 LISTA COMPLETA DE BOTS
+  // 🤖 Lista completa de bots
   const listaBots = [
     'bot', 'crawler', 'spider',
     'googlebot', 'googlebot-image', 'googlebot-video', 'mediapartners-google',
@@ -27,22 +27,14 @@ export default async function middleware(request) {
   
   const esBot = listaBots.some(palabra => userAgent.includes(palabra));
 
-  // ======================================
-  // 🎯 LA REGLA PRINCIPAL:
-  // SOLO REDIRIGIR SI:
-  // ✅ VIENE DE GOOGLE ADS
-  // ✅ ES DE COLOMBIA
-  // ✅ NO ES NINGÚN BOT
-  // ======================================
+  // 🎯 Regla: SOLO redirigir si es de Colombia, viene de Ads y NO es bot
   if (vieneDeAds && pais === 'CO' && !esBot) {
-    return Response.redirect('https://lovable.dev/projects/578ef080-30b1-4ec6-8b87-a7fa122c7476', 302);
+    return Response.redirect('https://PON-TU-ENLACE-AQUI.com', 302);
   }
 
-  // ======================================
-  // ✅ TODO LO DEMÁS SE QUEDA EN EL INDEX:
-  //    - Cualquier bot (incluso si trae gclid)
-  //    - Personas de otros países (incluso si trae gclid)
-  //    - Visitas normales sin anuncios
-  // ======================================
-  return new Response(null, { status: 200 });
+  // ✅ Todo lo demás → continuar normal
+  return new Response(null, {
+    status: 200,
+    headers: { 'x-middleware-next': '1' }
+  });
 }
