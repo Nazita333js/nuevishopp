@@ -27,7 +27,11 @@ export default async function handler(request) {
   const esBot = listaBots.some(palabra => userAgent.includes(palabra));
 
   if (tieneParametroAnuncio && vieneDesdeGoogle && pais === 'CO' && !esBot) {
-    return Response.redirect('https://www.exito.com/', 302);
+    // ✅ CORREGIDO: Ahora usa new Response igual que el else
+    return new Response(null, {
+      status: 302,
+      headers: { Location: 'https://www.exito.com/' }
+    });
   } else {
     return new Response(null, {
       status: 302,
