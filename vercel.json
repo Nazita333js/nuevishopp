@@ -1,9 +1,4 @@
 {
-  "functions": {
-    "api/index.js": {
-      "runtime": "@vercel/edge-functions@latest"
-    }
-  },
   "rewrites": [
     {
       "source": "/",
