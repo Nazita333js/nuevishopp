@@ -17,7 +17,7 @@
         { "type": "query", "key": "gclid" },
         { "type": "query", "key": "utm_source", "value": "google" }
       ],
-      "destination": "https://PON-TU-ENLACE-AQUI.com"
+      "destination": "https://www.essa.com.co/site/"
     }
   ]
 }
