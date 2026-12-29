@@ -1,0 +1,23 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        { "type": "query", "key": "gclid" },
+        { "type": "query", "key": "utm_source", "value": "google" }
+      ],
+      "destination": "https://PON-TU-ENLACE-AQUI.com"
+    }
+  ]
+}
