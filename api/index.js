@@ -36,5 +36,5 @@ export default function handler(request) {
     return Response.redirect('https://www.exito.com/', 302);
   }
   
-  return Response.redirect('/pagina-principal.html', 302);
+  return Response.redirect('/index.html', 302);
 }
