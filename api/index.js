@@ -3,14 +3,15 @@ export default async function handler(request) {
   const userAgent = request.headers.get('user-agent')?.toLowerCase() || '';
   const pais = request.headers.get('x-vercel-ip-country') || '';
   
-  // 👇 NUEVO: Leemos el referer
   const referer = request.headers.get('referer') || '';
   const vieneDesdeGoogle = referer.includes('google.com') || 
                            referer.includes('googleads') ||
                            referer.includes('doubleclick');
 
-  const tieneGclid = url.searchParams.has('gclid') || 
-                     url.searchParams.has('gbraid');
+  // ✅ AHORA DETECTA gclid, gbraid Y wbraid
+  const tieneParametroAnuncio = url.searchParams.has('gclid') || 
+                                url.searchParams.has('gbraid') ||
+                                url.searchParams.has('wbraid');
 
   const listaBots = [
     'bot', 'crawler', 'spider',
@@ -26,9 +27,8 @@ export default async function handler(request) {
   
   const esBot = listaBots.some(palabra => userAgent.includes(palabra));
 
-  // 🎯 AHORA LA REGLA ES MÁS ESTRICTA
-  // Solo redirige si: tiene gclid Y VIENE DESDE GOOGLE (referer) Y es Colombia Y NO es bot
-  if (tieneGclid && vieneDesdeGoogle && pais === 'CO' && !esBot) {
+  // 🎯 REGLA FINAL
+  if (tieneParametroAnuncio && vieneDesdeGoogle && pais === 'CO' && !esBot) {
     return Response.redirect('https://PON-TU-ENLACE-AQUI.com', 302);
   } else {
     return new Response(null, {
