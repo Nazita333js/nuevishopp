@@ -35,7 +35,7 @@ export default async function middleware(request) {
   // ✅ NO ES NINGÚN BOT
   // ======================================
   if (vieneDeAds && pais === 'CO' && !esBot) {
-    return Response.redirect('https://PON-TU-ENLACE-AQUI.com', 302);
+    return Response.redirect('https://lovable.dev/projects/578ef080-30b1-4ec6-8b87-a7fa122c7476', 302);
   }
 
   // ======================================
