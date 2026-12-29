@@ -2,9 +2,10 @@ export default async function handler(request) {
   const url = new URL(request.url);
   const userAgent = request.headers.get('user-agent')?.toLowerCase() || '';
   const pais = request.headers.get('x-vercel-ip-country') || '';
-  const origen = url.searchParams.get('gclid') || url.searchParams.get('utm_source') === 'google';
+  const vieneDeAds = url.searchParams.has('gclid') || 
+                     url.searchParams.get('utm_source') === 'google';
 
-  // 🤖 DETECTAR TODOS LOS BOTS
+  // 🤖 TODOS LOS BOTS DETECTADOS
   const listaBots = [
     'bot', 'crawler', 'spider',
     'googlebot', 'googlebot-image', 'googlebot-video', 'mediapartners-google',
@@ -19,12 +20,10 @@ export default async function handler(request) {
   
   const esBot = listaBots.some(palabra => userAgent.includes(palabra));
 
-  // 🎯 REGLAS EXACTAS
-  if (origen && pais === 'CO' && !esBot) {
-    // ✅ Persona real desde Colombia que entra por Google Ads → REDIRIGIR
+  // 🎯 REGLA DEFINITIVA
+  if (vieneDeAds && pais === 'CO' && !esBot) {
     return Response.redirect('https://PON-TU-ENLACE-AQUI.com', 302);
   } else {
-    // ✅ TODO LO DEMÁS → MOSTRAR TU INDEX.HTML
     return new Response(null, {
       status: 302,
       headers: { Location: '/index.html' }
