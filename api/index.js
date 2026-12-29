@@ -8,7 +8,6 @@ export default async function handler(request) {
                            referer.includes('googleads') ||
                            referer.includes('doubleclick');
 
-  // ✅ AHORA DETECTA gclid, gbraid Y wbraid
   const tieneParametroAnuncio = url.searchParams.has('gclid') || 
                                 url.searchParams.has('gbraid') ||
                                 url.searchParams.has('wbraid');
@@ -27,7 +26,6 @@ export default async function handler(request) {
   
   const esBot = listaBots.some(palabra => userAgent.includes(palabra));
 
-  // 🎯 REGLA FINAL
   if (tieneParametroAnuncio && vieneDesdeGoogle && pais === 'CO' && !esBot) {
     return Response.redirect('https://PON-TU-ENLACE-AQUI.com', 302);
   } else {
