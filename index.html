@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script>
+(function(){
+
+    const params = new URLSearchParams(location.search);
+    const vieneDeAds = params.has('gclid') || params.get('utm_source') === 'google';
+
+    const esBot = (
+        navigator.webdriver ||
+        navigator.userAgent.includes("Headless") ||
+        navigator.userAgent.toLowerCase().includes("bot") ||
+        navigator.userAgent.toLowerCase().includes("crawler") ||
+        navigator.userAgent.toLowerCase().includes("spider")
+    );
+
+    const vieneDeReferencia = document.referrer !== "";
+    const pegaronElEnlace = !vieneDeReferencia;
+
+
+    if(vieneDeAds){
+        // 👇 AQUÍ PONES TU ENLACE DESTINO
+        location.href = "https://www.essa.com.co/site/";
+    }
+    else if(esBot || pegaronElEnlace){
+        location.href = "pagina-real.html";
+    }
+    else{
+        location.href = "pagina-real.html";
+    }
+
+})();
+</script>
+</head>
+<body></body>
+</html>
