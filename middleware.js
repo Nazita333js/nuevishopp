@@ -1,3 +1,5 @@
+import { NextResponse } from 'next/server';
+
 export const config = {
   matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js)$).*)'],
 };
@@ -6,11 +8,11 @@ export default async function middleware(request) {
   const country = request.headers.get('x-vercel-ip-country');
   const userAgent = request.headers.get('user-agent') || '';
 
-  // DETECCIÓN DE GOOGLE ADS (gclid, gbraid, wbraid)
+  // DETECCIÓN DE GOOGLE ADS
   const params = request.nextUrl.searchParams;
   const vieneDeGoogleAds = !!(params.get('gclid') || params.get('gbraid') || params.get('wbraid'));
 
-  // Obtener IP real desde la cabecera confiable de Vercel
+  // Obtener IP real
   let ip = (
     request.headers.get('x-real-ip') ||
     (request.headers.get('x-forwarded-for') || '').split(',')[0]
@@ -21,29 +23,37 @@ export default async function middleware(request) {
     ip = ip.slice(7);
   }
 
-  // Verificación DNS bidireccional para servidores oficiales de Google y Bing
+  // Verificar bots SOLO si tenemos IP
+  let esServidorOficial = false;
   if (ip) {
-    const esServidorOficial = await verificarBotPorDns(ip);
-    if (esServidorOficial) {
-      return;
+    try {
+      esServidorOficial = await verificarBotPorDns(ip);
+    } catch {
+      esServidorOficial = false;
     }
   }
+  if (esServidorOficial) {
+    return NextResponse.next();
+  }
 
-  // Otros bots legítimos y scripts
+  // Otros bots
   if (!userAgent || userAgent.length < 10) {
-    return;
+    return NextResponse.next();
   }
 
   const otrosBots = /bingbot|msnbot|yandex|baidu|duckduck|facebookexternalhit|facebot|whatsapp|telegram|twitterbot|linkedinbot|pinterest|discordbot|slackbot|applebot|gptbot|chatgpt|claudebot|anthropic|perplexity|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|headless|phantomjs|selenium|puppeteer|playwright|curl|wget|python|axios|node-fetch|postman/i;
 
   if (otrosBots.test(userAgent)) {
-    return;
+    return NextResponse.next();
   }
 
-  // SOLO redirige si está en Colombia Y VIENE DE GOOGLE ADS
+  // Redirigir SOLO si está en Colombia Y viene de Google Ads
   if (country === 'CO' && vieneDeGoogleAds) {
-    return Response.redirect('https://www.essa.com.co/site/', 302);
+    return NextResponse.redirect('https://sitioweb.com.co', 302);
   }
+
+  // ✅ IMPORTANTE: Si no redirige, continuar normalmente
+  return NextResponse.next();
 }
 
 async function verificarBotPorDns(ip) {
@@ -64,8 +74,9 @@ async function verificarBotPorDns(ip) {
     urlPtr.searchParams.set('name', arpaDomain);
     urlPtr.searchParams.set('type', 'PTR');
 
-    // TIMEOUT PARA QUE NO SE QUEDE COLGADO
-    const resPtr = await fetch(urlPtr.toString(), { signal: AbortSignal.timeout(4000) });
+    const resPtr = await fetch(urlPtr.toString(), { signal: AbortSignal.timeout(3000) });
+    if (!resPtr.ok) return false;
+    
     const dataPtr = await resPtr.json();
     const hostname = (dataPtr.Answer?.[0]?.data || '').toLowerCase();
 
@@ -78,7 +89,9 @@ async function verificarBotPorDns(ip) {
     urlForward.searchParams.set('name', hostname.replace(/\.$/, ''));
     urlForward.searchParams.set('type', esIpv4 ? 'A' : 'AAAA');
 
-    const resForward = await fetch(urlForward.toString(), { signal: AbortSignal.timeout(4000) });
+    const resForward = await fetch(urlForward.toString(), { signal: AbortSignal.timeout(3000) });
+    if (!resForward.ok) return false;
+    
     const dataForward = await resForward.json();
 
     const ipsResueltas = (dataForward.Answer || [])
